@@ -27,3 +27,7 @@ Import the GitHub repository into Vercel with the Vite preset. Set `VITE_SUPABAS
 Email/password accounts, profiles, community discovery and membership, circle-only posts and replies, support reactions, private guide requests and reports, a guide report queue with post hiding, Realtime post refresh, reflection resources, safety guidance, and account deletion. The database also defines events and RSVPs; event scheduling UI, direct messages, and professional verification are not included yet.
 
 Kindred is peer support, not therapy, emergency response, or a promise of recovery. Before inviting members to share sensitive experiences, the operator must configure the services, publish applicable privacy/terms notices, staff guide coverage, verify any professional roles, and define escalation and retention procedures. `public/privacy.html` is starter privacy information and needs adaptation to the operator, jurisdiction, and chosen vendors before launch.
+
+## Google Antigravity
+
+Antigravity is a development environment, not a runtime service connection. Open its IDE and clone `https://github.com/ashblz/kindred-community` or open this local folder to edit the app. The app itself runs on Vercel and uses Supabase for accounts and data.
