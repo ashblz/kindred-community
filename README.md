@@ -1,34 +1,29 @@
 ﻿# Kindred
 
-Peer-support communities for sharing life skills, perspective, and small next steps. Built with React, Vite, Supabase Auth/Postgres/Realtime, a Vercel serverless account-deletion endpoint, and Vercel hosting.
+Kindred is a peer-support website built with React, Vite, Supabase Auth/Postgres/Realtime, and GitHub Pages. It includes a first-entry support-intent choice, community discovery, short guide-reviewed membership requests, circle feeds, replies, reporting, and moderation.
 
-## Connect Supabase
+## Supabase setup
 
 1. Create a Supabase project.
-2. In its SQL Editor, run all files in `supabase/migrations` in filename order: 001, 002, then 003.
-3. Copy `.env.example` to `.env.local`. Set the Vite URL and publishable key from Supabase Project Settings → API Keys. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` for the server endpoint. Never commit `.env.local`; never expose the service-role key in a `VITE_` variable.
-4. In Supabase Auth URL settings, set your local and Vercel site URLs and allowed redirects. Choose email confirmation and password policies.
-5. The first guide/admin must be assigned by the project owner in the Supabase SQL editor after signup, for example: `update public.profiles set role='guide' where id=(select id from auth.users where email='guide@example.com');`. Verify the person and their responsibilities before granting this role.
+2. In the Supabase SQL Editor, run every file in `supabase/migrations` in filename order: 001, 002, then 003.
+3. Deploy the protected account-deletion Edge Function with `npx supabase functions deploy delete-account`. Keep JWT verification enabled. Supabase provides its server-side key to Edge Functions; never put a service-role/secret key in this repository or in a `VITE_` variable.
+4. In Supabase Auth URL settings, allow `https://ashblz.github.io/kindred-community/` and your local development URL. Configure email confirmation and password policies.
+5. After a guide signs up, the project owner can grant the guide role in the Supabase SQL Editor: `update public.profiles set role='guide' where id=(select id from auth.users where email='guide@example.com');`. Verify the person before granting this permission.
 
-## Run locally
+## GitHub Pages hosting
 
-`npm install`
+This repository publishes the built static site from the `docs` folder. In GitHub, open **Settings → Pages**, select **Deploy from a branch**, choose branch **master** and folder **/docs**, then save. The site address is `https://ashblz.github.io/kindred-community/`.
 
-`npm run dev`
+Before the first deployment, configure Supabase and create the two public build values in `.env.local` using `.env.example`. To rebuild for Pages, run `npm run build:pages`, then copy the contents of `dist` into `docs` and commit/push. The Pages site is static; its backend runs on Supabase.
 
-Set the values in `.env.local` first. The account-deletion function also needs the server-only variables above.
+## Develop locally
 
-## Deploy to Vercel
-
-Import the GitHub repository into Vercel with the Vite preset. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Preview and Production. Also set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` as server environment variables for the account-deletion function. Redeploy after adding variables. Configure the matching Vercel URL in Supabase Auth settings.
-
-## MVP features
-
-Email/password accounts, profiles, community discovery and membership, circle-only posts and replies, support reactions, a brief support-intent onboarding, private circle join requests with guide approval, private guide requests and reports, a guide queue, Realtime updates, reflection resources, safety guidance, and account deletion. The database also defines events and RSVPs; event scheduling UI, direct messages, and professional verification are not included yet.
-
-Kindred is peer support, not therapy, emergency response, or a promise of recovery. Before inviting members to share sensitive experiences, the operator must configure the services, publish applicable privacy/terms notices, staff guide coverage, verify any professional roles, and define escalation and retention procedures. `public/privacy.html` is starter privacy information and needs adaptation to the operator, jurisdiction, and chosen vendors before launch.
+Copy `.env.example` to `.env.local`, fill in the Supabase URL and publishable key, then run `npm install` and `npm run dev`.
 
 ## Google Antigravity
 
-Antigravity is a development environment, not a runtime service connection. Open its IDE and clone `https://github.com/ashblz/kindred-community` or open this local folder to edit the app. The app itself runs on Vercel and uses Supabase for accounts and data.
+Antigravity is a development environment, not a runtime service connection. Clone `https://github.com/ashblz/kindred-community` or open this folder there to continue editing the project.
 
+## Safety and privacy
+
+Kindred is peer support, not therapy or emergency response. Circle join answers are visible only to the member and trusted guides reviewing a request. The privacy page is starter information; adapt it to the operator, jurisdiction, hosting region, retention rules, and service providers before inviting people to share sensitive experiences.
