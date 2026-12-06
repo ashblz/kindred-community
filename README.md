@@ -1,4 +1,4 @@
-﻿# Kindred
+# Kindred
 
 Kindred is a peer-support website built with React, Vite, Supabase Auth/Postgres/Realtime, and GitHub Pages. It includes a first-entry support-intent choice, community discovery, short guide-reviewed membership requests, circle feeds, replies, reporting, and moderation.
 
